@@ -1,0 +1,86 @@
+body {
+    margin: 0;
+}
+.container {
+    display: block;
+    width: 100%;
+    height: 100vh;
+    background-color: black;
+    position: relative
+}
+
+.snake {
+    width: 20px;
+    height: 20px;
+    background-color:limegreen;
+    border: 2px solid darkgreen;
+    position: absolute;
+    box-sizing: border-box;
+}
+
+#snake0::before,
+#snake0::after {
+    content: "";
+    position:absolute;
+    top: 4px;
+    width: 4px;
+    height: 4px;
+    background:black;
+    border-radius: 50%;
+}
+
+#snake0::before{
+    left: 4px;
+}
+
+#snake0::after{
+    right: 4px;
+}
+.food {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: yellow;
+    border-radius: 50%;
+    box-shadow: 0 0 10px yellow;
+}
+
+.score {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background-color: white;
+    width : 100px;
+    height: 50px;
+    font-size: 24px;
+    display: flex;
+    justify-content: center; 
+    align-items: center; 
+}
+
+.obstacle {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: gray;
+}
+
+.particle {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: orange;
+    border-radius: 50%;
+    animation: particle 0.7s forwards;
+}
+
+@keyframes particle {
+    from {
+        transform: translate(0, 0);
+        opacity: 1;
+    }
+    to {
+        transform: translate(var(--dx), var(--dy));
+        opacity: 0;
+    }
+}
